@@ -1,4 +1,4 @@
-// FRONTEND: Java Swing GUI (sidebar navigation layout)
+// FRONTEND: Java Swing GUI (sidebar layout, multi-colour theme)
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -12,13 +12,13 @@ import java.util.List;
 public class InventoryApp extends JFrame {
 
     // ---------- Theme ----------
-    private static final Color SIDEBAR = new Color(31, 41, 55);
-    private static final Color SIDEBAR_HOVER = new Color(55, 65, 81);
-    private static final Color TEAL = new Color(13, 148, 136);
-    private static final Color AMBER = new Color(217, 119, 6);
-    private static final Color ROSE = new Color(225, 29, 72);
-    private static final Color INDIGO = new Color(79, 70, 229);
-    private static final Color PAGE_BG = new Color(248, 250, 252);
+    private static final Color SIDEBAR = new Color(70, 160, 230);   // light blue
+    private static final Color SIDEBAR_HOVER = new Color(100, 180, 240);
+    private static final Color TEAL = new Color(34, 170, 100)       /* green */;
+    private static final Color AMBER = new Color(236, 100, 160)     /* pink */;
+    private static final Color ROSE = new Color(220, 38, 38)        /* red */;
+    private static final Color INDIGO = new Color(14, 165, 233)     /* sky blue */;
+    private static final Color PAGE_BG = new Color(240, 249, 255);
     private static final Color TEXT_MUTED = new Color(100, 116, 139);
     private static final Font BASE = new Font("Segoe UI", Font.PLAIN, 14);
     private static final Font BOLD = new Font("Segoe UI", Font.BOLD, 14);
@@ -109,7 +109,7 @@ public class InventoryApp extends JFrame {
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
         JLabel sub = new JLabel("  Inventory Manager");
         sub.setFont(BASE);
-        sub.setForeground(new Color(156, 163, 175));
+        sub.setForeground(new Color(225, 240, 255));
         sub.setBorder(new EmptyBorder(0, 14, 24, 0));
         sub.setAlignmentX(Component.LEFT_ALIGNMENT);
         side.add(brand);
@@ -145,7 +145,7 @@ public class InventoryApp extends JFrame {
 
     private void show(String key, int index) {
         for (int i = 0; i < navButtons.size(); i++)
-            navButtons.get(i).setBackground(i == index ? TEAL : SIDEBAR);
+            navButtons.get(i).setBackground(i == index ? AMBER : SIDEBAR);
         if (key.equals("update")) refreshCombo();
         cards.show(content, key);
     }
@@ -227,7 +227,7 @@ public class InventoryApp extends JFrame {
         row = addRow(card, row, "Initial Quantity", qtyField);
 
         JButton add = makeButton("Add Product", TEAL);
-        JButton clear = makeButton("Clear", TEXT_MUTED);
+        JButton clear = makeButton("Clear", AMBER);
         JPanel btns = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         btns.setBackground(Color.WHITE);
         btns.add(add);
@@ -380,7 +380,7 @@ public class InventoryApp extends JFrame {
         t.setRowHeight(30);
         t.setShowVerticalLines(false);
         t.setGridColor(new Color(226, 232, 240));
-        t.setSelectionBackground(new Color(204, 251, 241));
+        t.setSelectionBackground(new Color(255, 224, 238));
         t.setSelectionForeground(Color.BLACK);
         t.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         t.getTableHeader().setFont(BOLD);
@@ -399,7 +399,7 @@ public class InventoryApp extends JFrame {
             setBorder(new EmptyBorder(0, 10, 0, 10));
             setFont(BASE);
             if (!sel) {
-                setBackground(row % 2 == 0 ? Color.WHITE : new Color(248, 250, 252));
+                setBackground(row % 2 == 0 ? Color.WHITE : new Color(245, 250, 255));
                 setForeground(Color.BLACK);
             }
             String s = String.valueOf(value);
